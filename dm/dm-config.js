@@ -1,0 +1,1 @@
+window.DM_DEMO={"id":"doctor-dm","name":"Kounsoulta","niche":{"en":"Doctors & clinics","fr":"Médecins & cliniques","ar":"الأطباء والعيادات"},"whatsapp":"212644490110","home":"https://www.digital-motion.ma/{lang}/work/#demos"};

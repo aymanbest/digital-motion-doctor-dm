@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Digital Motion demonstration website -->
+    <meta name="robots" content="noindex, nofollow" data-dm-demo>
+    <script src="dm/dm-config.js?v=e681c21d7a"></script>
+    <script src="dm/dm-demo.js?v=e681c21d7a"></script>
+    <link rel="icon" href="dm/favicon.ico" sizes="48x48" data-dm-demo>
+    <link rel="icon" href="dm/icon.png" sizes="192x192" type="image/png" data-dm-demo>
+    <link rel="apple-touch-icon" href="dm/apple-icon.png" sizes="180x180" data-dm-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kounsoulta — démo prise de rendez-vous médical · Demo by Digital Motion</title>
+<meta name="claude:search" content="Demo online doctor appointment booking site for a fictional Moroccan platform called Kounsoulta. Search by specialty and city, popular specialties, doctor results with consultation fee and a calendar of open slots to book, video consultation and a section for doctors, like a medical appointment booking platform. Coral and deep teal colours, French copy, sample doctors.">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--p:#0f4c4f;--p2:#0a3537;--a:#d9472f;--ink:#14282a;--mut:#5f7072;--line:#e1e9e9;--bg:#fff;--soft:#f2f7f7}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme]{color-scheme:light}
+button{-webkit-appearance:none;appearance:none;color:inherit;background-color:transparent}
+input,select,textarea{color:inherit;-webkit-text-fill-color:currentColor}
+a:has(>div),a:has(>img),a:has(>h3){display:block}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1180px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0;line-height:1.12}
+button,input,select{font:inherit;font-size:16px}
+.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;display:inline-block}
+.dm{background:#111;color:#fff;font-size:13px;text-align:center;padding:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dm">Site de démonstration · plateforme fictive · médecins fictifs · réalisé par Digital Motion</div>
+
+<style>
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+header .w{display:flex;align-items:center;gap:20px;padding-block:13px}
+.logo{font:800 24px "Plus Jakarta Sans";color:var(--p);margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--a);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+header nav{display:flex;gap:18px;font-weight:600;font-size:15px}
+@media(max-width:760px){header nav{display:none}}
+.hero{background:var(--p);color:#fff;padding-block:52px 70px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px)}
+.hero p{color:#cfe2e2;font-size:18px}
+.sb{background:#fff;border-radius:14px;padding:8px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px;margin-top:20px}
+.sb input,.sb select{border:0;background:var(--soft);border-radius:10px;padding:13px 14px;color:var(--ink);min-height:48px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.hero .im{border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:440px}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.hero .im{display:none}.sb{grid-template-columns:1fr}}
+</style>
+<header><div class="w"><a class="logo" href="#"><i>+</i>kounsoulta</a><nav><a href="#res">Trouver un médecin</a><a href="#tele">Téléconsultation</a><a href="#pro">Vous êtes médecin ?</a></nav><a class="btn" style="background:var(--p)" href="#">Se connecter</a></div></header>
+<section class="hero"><div class="w"><div><h1>Trouvez un médecin et prenez rendez-vous en ligne</h1><p>Disponibilités en temps réel, rappel par SMS et téléconsultation : plus de 8 000 praticiens dans 40 villes.</p>
+<form class="sb" id="sf"><input id="q" placeholder="Spécialité, nom du médecin, clinique" aria-label="Spécialité ou médecin"><select id="city" aria-label="Ville"><option value="">Toutes les villes</option><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Kénitra</option><option>Tanger</option></select><button class="btn">Rechercher</button></form>
+<div class="chips" id="chips"></div><small style="color:#9fc1c1;display:block;margin-top:12px">Chiffres et praticiens d'exemple.</small></div><div class="im"><img src="img/doctor.jpg" alt="Médecin consultant son téléphone"></div></div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-34px;position:relative}
+.how div{background:#fff;border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(15,76,79,.1)}
+.how b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);color:#fff;margin-bottom:8px}
+.how h3{font-size:18px}.how p{margin:4px 0 0;color:var(--mut);font-size:15px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.res{padding-block:56px}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.rh h2{font-size:clamp(24px,3vw,32px)}
+.doc{border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin-bottom:16px;overflow:hidden}
+.di{padding:20px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-content:start}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.di h3{font-size:19px}.di .sp{color:var(--p);font-weight:700}.di .ad{color:var(--mut);font-size:14px}
+.di .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.di .tg i{font-style:normal;font-size:12px;background:var(--soft);padding:3px 8px;border-radius:6px;font-weight:600}
+.cal{background:var(--soft);padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cal .d{text-align:center;font-size:13px;font-weight:700;color:var(--mut)}
+.cal .d b{display:block;color:var(--ink);font-size:14px}
+.cal .col{display:grid;gap:6px;align-content:start}
+.slot{border:0;background:#fff;color:var(--p);font-weight:700;border-radius:8px;padding:8px 4px;cursor:pointer;min-height:40px;border:1px solid #cfe0e0}
+.slot:hover,.slot.on{background:var(--p);color:#fff}
+.cal .no{text-align:center;color:#a3b2b3;font-size:13px;padding:8px 0}
+@media(max-width:860px){.doc{grid-template-columns:1fr}}
+.none{padding:30px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mut)}
+</style>
+<div class="w how"><div><b>1</b><h3>Cherchez</h3><p>Une spécialité, un médecin ou une clinique près de chez vous.</p></div><div><b>2</b><h3>Choisissez un créneau</h3><p>Disponibilités mises à jour par le cabinet.</p></div><div><b>3</b><h3>Confirmez</h3><p>Rappel par SMS la veille, annulation en un clic.</p></div></div>
+<section class="res w" id="res"><div class="rh"><h2 id="rt">Rendez-vous disponibles</h2><span style="color:var(--mut);font-size:14px">Praticiens et créneaux d'exemple</span></div><div id="docs"></div></section>
+
+<style>
+.tele{background:var(--soft);padding-block:56px}
+.tele .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.tele .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.tele h2,.pro h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+.tele ul{padding-left:20px;color:var(--mut)}
+@media(max-width:800px){.tele .w{grid-template-columns:1fr}}
+.pro{padding-block:56px}
+.pro .box{background:var(--p);color:#fff;border-radius:20px;padding:36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.pro .st{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pro .st div{background:rgba(255,255,255,.1);border-radius:12px;padding:14px}
+.pro .st b{display:block;font-size:26px;color:#ffb3a8}
+@media(max-width:800px){.pro .box{grid-template-columns:1fr;padding:24px}}
+footer{background:var(--p2);color:#a9c4c4;padding-block:30px;font-size:14px}
+footer .c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}footer h4{color:#fff;margin:0 0 8px}footer a{display:block;padding:3px 0}
+@media(max-width:700px){footer .c{grid-template-columns:1fr 1fr}}
+dialog{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog form{padding:22px;display:grid;gap:10px}
+dialog input,dialog select{border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+.ok{background:var(--soft);border-radius:10px;padding:12px;font-weight:600;display:none}
+</style>
+<section class="tele" id="tele"><div class="w"><div class="im"><img src="img/doctor.jpg" alt=""></div><div><h2>Téléconsultation : votre médecin en vidéo</h2><p style="color:var(--mut)">Pour un renouvellement d'ordonnance, un avis ou un suivi, vos médecins consultent aussi à distance.</p><ul><li>Paiement sécurisé avant la consultation</li><li>Ordonnance envoyée par e-mail</li><li>Disponible le soir et le week-end</li></ul><a class="btn" href="#res">Voir les médecins en téléconsultation</a></div></div></section>
+<section class="pro w" id="pro"><div class="box"><div><h2>Vous êtes médecin ou clinique ?</h2><p style="color:#cfe2e2">Agenda en ligne, rappels SMS automatiques et fiche visible sur Google : moins de rendez-vous oubliés, plus de temps pour vos patients.</p><a class="btn" href="#">Demander une démo</a></div><div class="st"><div><b>-60 %</b>de rendez-vous manqués</div><div><b>24h/24</b>prise de RDV</div><div><b>3 min</b>pour un RDV</div><div><b>0 DH</b>pour les patients</div></div></div><small style="color:var(--mut)">Résultats d'exemple.</small></section>
+<footer><div class="w c"><div><b style="color:#fff;font-size:22px">kounsoulta</b><p>Plateforme fictive pour démonstration. Aucun praticien réel.</p></div><div><h4>Spécialités</h4><a href="#">Généraliste</a><a href="#">Dentiste</a><a href="#">Pédiatre</a></div><div><h4>Villes</h4><a href="#">Casablanca</a><a href="#">Rabat</a><a href="#">Kénitra</a></div><div><h4>Aide</h4><a href="#">FAQ</a><a href="#">Confidentialité</a><a href="#">Contact</a></div></div><p data-dm-copy style="clear:both;margin:28px auto 0;padding:16px 20px 0;max-width:1200px;font-size:13px;line-height:1.5;text-align:center;opacity:.8;border-top:1px solid rgba(127,127,127,.25)">© 2026 Digital Motion</p></footer>
+<dialog id="dlg"><form id="bf"><h2 id="bt" style="font-size:20px"></h2><p id="bs" style="margin:0;color:var(--mut)"></p><input id="bn" placeholder="Nom et prénom du patient" aria-label="Nom du patient" required><input id="bp" type="tel" placeholder="Téléphone" aria-label="Téléphone" required><select id="bm" aria-label="Motif"><option>Première consultation</option><option>Consultation de suivi</option><option>Urgence non vitale</option></select><button class="btn">Confirmer le rendez-vous</button><button type="button" class="btn" id="bc" style="background:var(--soft);color:var(--ink)">Fermer</button><div class="ok" id="bok"></div></form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const SP=["Généraliste","Dentiste","Pédiatre","Gynécologue","Dermatologue","Ophtalmologue","Cardiologue","Kinésithérapeute"];
+$('chips').innerHTML=SP.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join('');
+const D=[["Dr Salma Bennani","Pédiatre","Casablanca","Maârif",300,["Téléconsultation","Arabe · Français"],"#ef6351"],["Dr Karim El Idrissi","Dentiste","Rabat","Agdal",250,["Urgences dentaires","Français · Anglais"],"#0f4c4f"],["Dr Nadia Alaoui","Généraliste","Kénitra","Centre-ville",200,["Téléconsultation","Arabe · Français"],"#7c3aed"],["Dr Youssef Tazi","Cardiologue","Casablanca","Gauthier",400,["Échographie","Français"],"#b45309"],["Dr Imane Chraibi","Dermatologue","Marrakech","Guéliz",350,["Téléconsultation","Arabe · Français · Anglais"],"#0e7490"],["Dr Omar Fassi","Ophtalmologue","Tanger","Malabata",300,["Fond d'œil","Arabe · Espagnol"],"#be123c"]];
+const H=["09:00","09:30","10:30","11:00","14:00","15:30","16:00","17:30"];
+const days=[...Array(4)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'short'}),fd=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const slots=(di,k)=>H.filter((_,j)=>(j*7+di*3+k*5)%4!==0).slice(0,3+(k+di)%2);
+const draw=()=>{const q=$('q').value.toLowerCase(),c=$('city').value;const r=D.filter(d=>(!q||(d[0]+d[1]).toLowerCase().includes(q))&&(!c||d[2]===c));
+$('rt').textContent=r.length?`${r.length} médecin${r.length>1?'s':''} disponible${r.length>1?'s':''}`:'Aucun médecin trouvé';
+$('docs').innerHTML=r.length?r.map((d,k)=>`<article class="doc"><div class="di"><div class="av" style="background:${d[6]}">${d[0].split(' ').slice(1).map(x=>x[0]).join('')}</div><div><h3>${d[0]}</h3><div class="sp">${d[1]}</div><div class="ad">${d[3]}, ${d[2]} · consultation ${d[4]} DH</div><div class="tg">${d[5].map(t=>`<i>${t}</i>`).join('')}</div></div></div><div class="cal">${days.map((dy,i)=>`<div class="col"><div class="d">${fmt(dy)}<b>${fd(dy)}</b></div>${(i===0&&k%3===2)?'<div class="no">—</div>':slots(i,k).map(h=>`<button class="slot" data-k="${D.indexOf(d)}" data-d="${i}" data-h="${h}">${h}</button>`).join('')}</div>`).join('')}</div></article>`).join(''):'<div class="none">Essayez une autre ville ou une autre spécialité.</div>'};
+$('sf').addEventListener('submit',e=>{e.preventDefault();draw();$('res').scrollIntoView({behavior:'smooth'})});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.dataset.s;draw();$('res').scrollIntoView({behavior:'smooth'})}});
+['q','city'].forEach(i=>$(i).addEventListener('input',draw));
+const dlg=$('dlg');
+$('docs').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const d=D[b.dataset.k];$('bt').textContent=d[0]+' · '+d[1];$('bs').textContent=`${days[b.dataset.d].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${b.dataset.h} · ${d[3]}, ${d[2]}`;$('bok').style.display='none';dlg.showModal()});
+$('bc').addEventListener('click',()=>dlg.close());
+$('bf').addEventListener('submit',e=>{e.preventDefault();const o=$('bok');o.style.display='block';o.textContent='Rendez-vous noté pour '+$('bn').value+'. Démo : aucune réservation réelle.'});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
